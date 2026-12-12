@@ -1,0 +1,32 @@
+{
+  "n": 400,
+  "json_validity": 1.0,
+  "intent_accuracy": 0.9675,
+  "intent_macro_f1": 0.9629074847185972,
+  "slot_micro_f1": 0.9694346767649445,
+  "slot_precision": 0.960857908847185,
+  "slot_recall": 0.9781659388646288,
+  "exact_match": 0.8025,
+  "per_field_f1": {
+    "listing_type": 0.997093023255814,
+    "budget_min": 1.0,
+    "budget_max": 0.9753086419753086,
+    "budget_period": 0.9585585585585586,
+    "location": 0.9875518672199171,
+    "bedrooms_min": 1.0,
+    "move_in_date": 0.7873303167420813,
+    "pets": 1.0,
+    "viewing_windows": 0.776470588235294,
+    "questions": 0.991304347826087
+  },
+  "model": "Llama-PropIntent-Qwen2.5-3B-Q4_K_M.gguf",
+  "runtime": "llama.cpp server, CPU only",
+  "parallel_requests": 8,
+  "wall_clock_s": 587.0,
+  "reference_bf16_lora_vllm": {
+    "json_validity": 1.0,
+    "intent_accuracy": 0.97,
+    "slot_micro_f1": 0.9784799782075729,
+    "exact_match": 0.8725
+  }
+}

@@ -17,6 +17,11 @@ This is not a prompt wrapper. It is a small, specialised extraction model, bench
 ![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?logo=pydantic&logoColor=white)
 ![MIT](https://img.shields.io/badge/License-MIT-green)
 
+[![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-QLoRA%20adapter-FFD21E)](https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-QLoRA)
+[![GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20GGUF-Q4__K__M-FFD21E)](https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-GGUF)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-3.7K%20enquiries-FFD21E)](https://huggingface.co/datasets/oberoi12/propintent-enquiries)
+[![Collection](https://img.shields.io/badge/%F0%9F%A4%97%20Collection-PropIntent-FFD21E)](https://huggingface.co/collections/oberoi12/propintent-6b1cf14d6ab9f1ff8a621feb)
+
 ## Headline Results
 
 <!-- HEADLINE:START -->
@@ -239,6 +244,32 @@ Trained on **3000 examples** (300 validation) on an **NVIDIA GeForce RTX 5090**:
 | Evaluation | Custom metrics (validity, intent macro-F1, slot micro-F1, exact match), latency and power sampling, matplotlib |
 | Hardware | NVIDIA RTX 5090 (32 GB), WSL2 Ubuntu 24.04 |
 
+## Use the Pretrained Model
+
+The trained adapter, a 4-bit GGUF and the full dataset are on the Hugging Face Hub, so you can use the model without training it.
+
+| Artifact | Link | Slot F1 (400 test items) | JSON valid |
+|---|---|---:|---:|
+| LoRA adapter (bf16, GPU) | [oberoi12/Llama-PropIntent-Qwen2.5-3B-QLoRA](https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-QLoRA) | 0.978 | 100.0% |
+| GGUF Q4_K_M, 1.8 GB (CPU) | [oberoi12/Llama-PropIntent-Qwen2.5-3B-GGUF](https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-GGUF) | 0.969 | 100.0% |
+| Dataset, 3,000 / 300 / 400 | [oberoi12/propintent-enquiries](https://huggingface.co/datasets/oberoi12/propintent-enquiries) | | |
+
+```python
+from peft import PeftModel
+from transformers import AutoModelForCausalLM
+
+base = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-3B-Instruct", torch_dtype="auto", device_map="auto")
+model = PeftModel.from_pretrained(base, "oberoi12/Llama-PropIntent-Qwen2.5-3B-QLoRA")
+```
+
+On a laptop, without a GPU:
+
+```bash
+llama-server -hf oberoi12/Llama-PropIntent-Qwen2.5-3B-GGUF:Q4_K_M
+```
+
+Always send the system prompt from [`src/propintent/prompts.py`](src/propintent/prompts.py) (also published as `system_prompt.txt` in both model repos). The model cards have complete examples for transformers, vLLM, llama.cpp and Ollama.
+
 ## Local Setup
 
 Requires Linux or WSL2, an NVIDIA GPU with at least 12 GB for training (24 GB or more recommended to run the 32B baseline), and [`uv`](https://github.com/astral-sh/uv).
@@ -289,9 +320,11 @@ python scripts/make_figures.py          # regenerate showcase figures from resul
 ```
 src/propintent/   schema.py · prompts.py · data_gen.py · llm.py · train.py · infer.py · metrics.py · evaluate.py · serve.py
 scripts/          setup_env.sh · generate_data.py · dedupe_data.py · apply_label_fixes.py · render_readme.py · make_figures.py
+                  merge_adapter.py · build_gguf.sh · eval_gguf.py · hf_publish.py · build_space.py
 data/             sample/ (20 rows per split) · generation and dedupe logs · manual_review.md
-results/          results.json · results.md · predictions per system · training log and metadata
+results/          results.json · results.md · gguf_eval.json · predictions per system · training log and metadata
 showcase/         README figures
+space/            Gradio demo app (llama.cpp on CPU)
 notebooks/        train_colab.ipynb
 tests/            schema, metric and data-generation tests
 ```
@@ -310,4 +343,6 @@ tests/            schema, metric and data-generation tests
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE). Base models are under their respective licences (Qwen2.5; Llama 3.1 Community Licence, Built with Llama).
+Code: MIT. See [`LICENSE`](LICENSE).
+
+The published model weights are derived from Qwen2.5-3B-Instruct and are under the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE) (non-commercial). Built with Qwen. The dataset was generated with Meta Llama 3.1 under the Llama 3.1 Community License. Built with Llama.

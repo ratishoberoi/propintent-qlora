@@ -1,0 +1,4 @@
+llama-cpp-python==0.3.38
+gradio==6.33.0
+pydantic>=2.6
+huggingface_hub
