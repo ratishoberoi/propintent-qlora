@@ -14,7 +14,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from propintent.metrics import SLOT_FIELDS, canon, pred_to_dict, slot_items  # noqa: E402
 
 OUT = ROOT / "static_space"
-SYSTEMS = {"D": "QLoRA 3B (ours)", "E": "32B, 5-shot + JSON decoding", "A": "Base 3B, zero-shot"}
+SYSTEMS = {"D": "PropIntent 3B (fine-tuned)", "E": "Qwen 32B, 5-shot + JSON mode", "A": "Base 3B, zero-shot"}
+ALL_SYSTEMS = {"D": "PropIntent 3B (fine-tuned)", "E": "Qwen 32B · 5-shot + JSON mode",
+               "C": "Base 3B · retrieved 5-shot", "B": "Base 3B · 5-shot", "A": "Base 3B · zero-shot"}
 FIELDS = ["intent"] + SLOT_FIELDS
 
 
@@ -51,11 +53,33 @@ def main():
 
     metrics = {s: {k: res["systems"][s][k] for k in
                    ["json_validity", "intent_accuracy", "slot_micro_f1", "exact_match", "latency_p50_ms"]}
-               for s in SYSTEMS}
+               for s in ALL_SYSTEMS}
     for m in metrics.values():  # format in Python so numbers match the README / results.md exactly
         m["display"] = {k: f"{m[k]*100:.1f}%" for k in ["json_validity", "intent_accuracy", "exact_match"]}
         m["display"].update(slot_micro_f1=f"{m['slot_micro_f1']:.3f}", latency_p50_ms=f"{m['latency_p50_ms']:.0f} ms")
-    data = {"systems": SYSTEMS, "fields": FIELDS, "metrics": metrics, "items": items,
+    d, e = metrics["D"], metrics["E"]
+    tr = res["training"]
+    headline = {  # all derived from results.json; truncated (never rounded up)
+        "exact_d": d["display"]["exact_match"], "exact_e": e["display"]["exact_match"],
+        "exact_gain": f"{int((d['exact_match'] - e['exact_match']) * 1000) / 10:.1f}",
+        "speedup": f"{int(e['latency_p50_ms'] / d['latency_p50_ms'] * 10) / 10:.1f}",
+        "valid_d": d["display"]["json_validity"],
+        "train_min": f"{tr['wall_clock_train_seconds'] / 60:.1f}",  # matches README
+        "train_examples": f"{tr['train_examples']:,}", "gpu": tr["gpu"].replace("NVIDIA GeForce ", ""),
+        "n_test": len(items),
+    }
+
+    # Hero spotlights: one per intent where ours is exactly right and the 32B is valid but not exact.
+    spot, seen = [], set()
+    for r in sorted(items, key=lambda r: -sum(1 for f in SLOT_FIELDS if r["gold"][f] not in (None, [], "unknown"))):
+        dd, ee = r["sys"]["D"], r["sys"]["E"]
+        it = r["gold"]["intent"]
+        if it in seen or not (dd["exact"] and ee["valid"] and not ee["exact"]) or not 60 <= len(r["text"]) <= 240:
+            continue
+        seen.add(it)
+        spot.append(r["id"])
+    data = {"systems": SYSTEMS, "all_systems": ALL_SYSTEMS, "fields": FIELDS, "metrics": metrics, "items": items,
+            "headline": headline, "spotlight": spot,
             "training": {k: res["training"][k] for k in ["wall_clock_train_seconds", "gpu", "train_examples"]}}
     (OUT / "data.js").write_text("window.PROPINTENT = " + json.dumps(data, ensure_ascii=False) + ";\n",
                                  encoding="utf-8")
@@ -63,6 +87,11 @@ def main():
         shutil.copy(ROOT / "showcase" / f, OUT / "img" / f)
     n_e_wrong = sum(1 for r in items if r["sys"]["D"]["exact"] and not r["sys"]["E"]["exact"])
     print(f"items={len(items)}  ours exact & 32B not: {n_e_wrong}")
+    print("headline:", headline)
+    for sid in spot:
+        r = next(x for x in items if x["id"] == sid)
+        print(sid, r["gold"]["intent"], "|", r["text"], "| 32B wrong:",
+              [f for f in FIELDS if not r["sys"]["E"]["ok"][f]])
 
 
 if __name__ == "__main__":
