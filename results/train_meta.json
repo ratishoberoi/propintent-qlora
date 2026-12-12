@@ -1,0 +1,21 @@
+{
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "train_examples": 3000,
+  "val_examples": 300,
+  "epochs_config": 3,
+  "global_steps": 564,
+  "best_checkpoint": "checkpoint-550",
+  "best_eval_loss": 0.005002451129257679,
+  "wall_clock_train_seconds": 802.4,
+  "peak_vram_gb": 27.46,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "quant": "4-bit NF4"
+  },
+  "lr": 0.0002,
+  "effective_batch": 16,
+  "max_seq_len": 1024
+}

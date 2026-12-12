@@ -1,0 +1,825 @@
+{
+  "test_items": 400,
+  "cost_assumption": "Energy cost per request: mean GPU board power measured with nvidia-smi during a batched run of the whole test set x time per request at that throughput x £0.25/kWh (GPU board power only).",
+  "systems": {
+    "A": {
+      "n": 400,
+      "json_validity": 0.835,
+      "intent_accuracy": 0.5175,
+      "intent_macro_f1": 0.5114348018427243,
+      "slot_micro_f1": 0.7539851222104145,
+      "slot_precision": 0.734472049689441,
+      "slot_recall": 0.7745633187772926,
+      "exact_match": 0.1625,
+      "per_field_f1": {
+        "listing_type": 0.8759571209800918,
+        "budget_min": 0.6705882352941176,
+        "budget_max": 0.7910112359550561,
+        "budget_period": 0.8053949903660885,
+        "location": 0.9147982062780269,
+        "bedrooms_min": 0.858085808580858,
+        "move_in_date": 0.3689320388349515,
+        "pets": 0.7894736842105263,
+        "viewing_windows": 0.3603603603603604,
+        "questions": 0.6283891547049443
+      },
+      "top_errors": [
+        {
+          "type": "intent_wrong",
+          "count": 127,
+          "examples": [
+            {
+              "idx": 0,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "unknown",
+                "budget_min": null,
+                "budget_max": null,
+                "budget_period": null,
+                "location": "Cheltenham",
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Is there a lift?",
+                  "What's the EPC rating?"
+                ]
+              },
+              "pred_raw": "{\n  \"intent\": \"general_enquiry\",\n  \"listing_type\": \"unknown\",\n  \"budget_min\": null,\n  \"budget_max\": null,\n  \"budget_period\": null,\n  \"location\": \"Cheltenham\",\n  \"bedrooms_min\": null,\n  \"move_in_date\": null,\n  \"pets\": null,\n  \"viewing_windows\": [],\n  \"questions\": [\"Is there a lift?\", \"What's the EPC rating?\"]\n}"
+            },
+            {
+              "idx": 10,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": null,
+                "budget_period": null,
+                "location": "Harrow",
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Has the price been reduced?"
+                ]
+              },
+              "pred_raw": "{\n  \"intent\": \"ask_question\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": null,\n  \"budget_max\": null,\n  \"budget_period\": null,\n  \"location\": \"Harrow\",\n  \"bedrooms_min\": 3,\n  \"move_in_date\": null,\n  \"pets\": null,\n  \"viewing_windows\": [],\n  \"questions\": [\n    \"Has the price been reduced?\",\n    \"Can we have a natter on the phone, thanks 😊\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "type": "budget_min_hallucinated",
+          "count": 96,
+          "examples": [
+            {
+              "idx": 7,
+              "gold": {
+                "intent": "cancel_viewing",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2250,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\n  \"intent\": \"cancel_viewing\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": 2500,\n  \"budget_max\": 2500,\n  \"budget_period\": \"month\",\n  \"location\": null,\n  \"bedrooms_min\": 2,\n  \"move_in_date\": null,\n  \"pets\": true,\n  \"viewing_windows\": [\n    {\n      \"day\": \"Saturday\",\n      \"time_of_day\": \"any\"\n    }\n  ],\n  \"questions\": [\n    \"what is the pet policy?\",\n    \"is the viewing on saturday cancelled?\"\n  ]\n}"
+            },
+            {
+              "idx": 13,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2850,
+                "budget_period": "month",
+                "location": "Salford",
+                "bedrooms_min": null,
+                "move_in_date": "2027-08-05",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "how much is ground rent?"
+                ]
+              },
+              "pred_raw": "{\n  \"intent\": \"ask_question\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": 2850,\n  \"budget_max\": 2850,\n  \"budget_period\": \"month\",\n  \"location\": \"salford\",\n  \"move_in_date\": \"2027-08-05\",\n  \"pets\": null,\n  \"viewing_windows\": [],\n  \"questions\": [\"can you please let me know how much is ground rent?\"]\n}"
+            }
+          ]
+        },
+        {
+          "type": "questions_hallucinated",
+          "count": 66,
+          "examples": [
+            {
+              "idx": 4,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": null,
+                "budget_period": null,
+                "location": "Acton",
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\n  \"intent\": \"request_callback\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": null,\n  \"budget_max\": null,\n  \"budget_period\": null,\n  \"location\": \"Acton\",\n  \"bedrooms_min\": 3,\n  \"move_in_date\": null,\n  \"pets\": null,\n  \"viewing_windows\": [],\n  \"questions\": [\"pls can you call me back ASAP thx?\"]\n}"
+            },
+            {
+              "idx": 7,
+              "gold": {
+                "intent": "cancel_viewing",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2250,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\n  \"intent\": \"cancel_viewing\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": 2500,\n  \"budget_max\": 2500,\n  \"budget_period\": \"month\",\n  \"location\": null,\n  \"bedrooms_min\": 2,\n  \"move_in_date\": null,\n  \"pets\": true,\n  \"viewing_windows\": [\n    {\n      \"day\": \"Saturday\",\n      \"time_of_day\": \"any\"\n    }\n  ],\n  \"questions\": [\n    \"what is the pet policy?\",\n    \"is the viewing on saturday cancelled?\"\n  ]\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Base Qwen2.5-3B, zero-shot",
+      "latency_p50_ms": 544.9348095007736,
+      "latency_p95_ms": 768.1749637475149,
+      "throughput_req_per_s": 81.4611130036618,
+      "mean_gpu_power_w": 480.66952380952387,
+      "power_measured": true,
+      "energy_kwh_per_1k": 0.0016390558297835964,
+      "cost_gbp_per_1k": 0.0004097639574458991,
+      "avg_prompt_tokens": 718.9325
+    },
+    "B": {
+      "n": 400,
+      "json_validity": 0.8675,
+      "intent_accuracy": 0.695,
+      "intent_macro_f1": 0.7210453224363821,
+      "slot_micro_f1": 0.8471953578336557,
+      "slot_precision": 0.8578623391158366,
+      "slot_recall": 0.8367903930131004,
+      "exact_match": 0.3525,
+      "per_field_f1": {
+        "listing_type": 0.8955223880597015,
+        "budget_min": 0.7945205479452054,
+        "budget_max": 0.8836206896551725,
+        "budget_period": 0.9508840864440079,
+        "location": 0.9409190371991247,
+        "bedrooms_min": 0.9255663430420713,
+        "move_in_date": 0.4,
+        "pets": 0.7339449541284404,
+        "viewing_windows": 0.6046511627906976,
+        "questions": 0.7915057915057915
+      },
+      "top_errors": [
+        {
+          "type": "intent_wrong",
+          "count": 69,
+          "examples": [
+            {
+              "idx": 10,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": null,
+                "budget_period": null,
+                "location": "Harrow",
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Has the price been reduced?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"ask_question\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": null, \"budget_period\": null, \"location\": \"Harrow\", \"bedrooms_min\": 3, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"Has the price been reduced?\", \"Can we have a natter on the phone, thanks\"]}"
+            },
+            {
+              "idx": 11,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "sale",
+                "budget_min": 675000,
+                "budget_max": null,
+                "budget_period": "total",
+                "location": "York",
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Are bills included?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"sale\", \"budget_min\": 675000, \"budget_max\": 675000, \"budget_period\": \"total\", \"location\": \"York\", \"bedrooms_min\": null, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"Are bills included?\"]}"
+            }
+          ]
+        },
+        {
+          "type": "schema_violation",
+          "count": 53,
+          "examples": [
+            {
+              "idx": 7,
+              "gold": {
+                "intent": "cancel_viewing",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2250,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"cancel_viewing\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": null, \"budget_period\": null, \"location\": null, \"bedrooms_min\": null, \"move_in_date\": null, \"pets\": true, \"viewing_windows\": [{\"day\": \"Saturday\", \"time_of_day\": null}], \"questions\": [\"We're worried about the pet policy\"]}"
+            },
+            {
+              "idx": 8,
+              "gold": {
+                "intent": "general_enquiry",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2492,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": "2026-11-11",
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"ask_question\", \"listing_type\": \"rent\", \"budget_min\": 575, \"budget_max\": null, \"budget_period\": \"week\", \"location\": null, \"bedrooms_min\": null, \"move_in_date\": \"2026-11-09\", \"pets\": true, \"viewing_windows\": [], \"questions\": [\"would love to move in next Wednesday\"]}"
+            }
+          ]
+        },
+        {
+          "type": "move_in_date_wrong",
+          "count": 50,
+          "examples": [
+            {
+              "idx": 22,
+              "gold": {
+                "intent": "make_offer",
+                "listing_type": "rent",
+                "budget_min": 1300,
+                "budget_max": 1300,
+                "budget_period": "month",
+                "location": "Brighton",
+                "bedrooms_min": null,
+                "move_in_date": "2028-01-01",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "How long is the lease?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"rent\", \"budget_min\": 1300, \"budget_max\": 1300, \"budget_period\": \"month\", \"location\": \"Brighton\", \"bedrooms_min\": null, \"move_in_date\": \"2027-01-01\", \"pets\": null, \"viewing_windows\": [], \"questions\": [\"how long is the lease?\"]}"
+            },
+            {
+              "idx": 36,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 3050,
+                "budget_period": "month",
+                "location": "Harrow",
+                "bedrooms_min": 3,
+                "move_in_date": "2027-06-07",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "How much is the deposit?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"ask_question\", \"listing_type\": \"rent\", \"budget_min\": 3050, \"budget_max\": null, \"budget_period\": \"month\", \"location\": \"Harrow\", \"bedrooms_min\": 3, \"move_in_date\": \"2026-06-07\", \"pets\": null, \"viewing_windows\": [], \"questions\": [\"How much is the deposit?\"]}"
+            }
+          ]
+        }
+      ],
+      "description": "Base Qwen2.5-3B, 5-shot (fixed)",
+      "latency_p50_ms": 469.3588185000408,
+      "latency_p95_ms": 584.950345350262,
+      "throughput_req_per_s": 77.77747592925434,
+      "mean_gpu_power_w": 510.6069565217391,
+      "power_measured": true,
+      "energy_kwh_per_1k": 0.0018236033505316517,
+      "cost_gbp_per_1k": 0.0004559008376329129,
+      "avg_prompt_tokens": 1500.9325
+    },
+    "C": {
+      "n": 400,
+      "json_validity": 0.9375,
+      "intent_accuracy": 0.735,
+      "intent_macro_f1": 0.7400142807312368,
+      "slot_micro_f1": 0.873138444567016,
+      "slot_precision": 0.8823857302118172,
+      "slot_recall": 0.8640829694323144,
+      "exact_match": 0.4425,
+      "per_field_f1": {
+        "listing_type": 0.9370424597364568,
+        "budget_min": 0.8163265306122448,
+        "budget_max": 0.9028077753779697,
+        "budget_period": 0.9343629343629345,
+        "location": 0.956896551724138,
+        "bedrooms_min": 0.9490445859872613,
+        "move_in_date": 0.41706161137440756,
+        "pets": 0.8205128205128205,
+        "viewing_windows": 0.7012987012987013,
+        "questions": 0.8329896907216494
+      },
+      "top_errors": [
+        {
+          "type": "intent_wrong",
+          "count": 81,
+          "examples": [
+            {
+              "idx": 10,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": null,
+                "budget_period": null,
+                "location": "Harrow",
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Has the price been reduced?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"ask_question\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": null, \"budget_period\": null, \"location\": \"Harrow\", \"bedrooms_min\": 3, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"Has the price been reduced?\", \"Can we have a natter on the phone?\"]}"
+            },
+            {
+              "idx": 14,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "sale",
+                "budget_min": null,
+                "budget_max": 1550000,
+                "budget_period": "total",
+                "location": null,
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Are the neighbours noisy?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"sale\", \"budget_min\": 1550000, \"budget_max\": 1550000, \"budget_period\": \"total\", \"location\": null, \"bedrooms_min\": 3, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"are the neighbours noisy?\"]}"
+            }
+          ]
+        },
+        {
+          "type": "move_in_date_wrong",
+          "count": 50,
+          "examples": [
+            {
+              "idx": 8,
+              "gold": {
+                "intent": "general_enquiry",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2492,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": "2026-11-11",
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"general_enquiry\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": 2295, \"budget_period\": \"month\", \"location\": null, \"bedrooms_min\": null, \"move_in_date\": \"2026-11-10\", \"pets\": true, \"viewing_windows\": [], \"questions\": []}"
+            },
+            {
+              "idx": 22,
+              "gold": {
+                "intent": "make_offer",
+                "listing_type": "rent",
+                "budget_min": 1300,
+                "budget_max": 1300,
+                "budget_period": "month",
+                "location": "Brighton",
+                "bedrooms_min": null,
+                "move_in_date": "2028-01-01",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "How long is the lease?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"rent\", \"budget_min\": 1300, \"budget_max\": 1300, \"budget_period\": \"month\", \"location\": \"Brighton\", \"bedrooms_min\": null, \"move_in_date\": \"2027-01-01\", \"pets\": null, \"viewing_windows\": [], \"questions\": [\"How long is the lease?\"]}"
+            }
+          ]
+        },
+        {
+          "type": "budget_min_hallucinated",
+          "count": 44,
+          "examples": [
+            {
+              "idx": 13,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2850,
+                "budget_period": "month",
+                "location": "Salford",
+                "bedrooms_min": null,
+                "move_in_date": "2027-08-05",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "how much is ground rent?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"ask_question\", \"listing_type\": \"rent\", \"budget_min\": 2850, \"budget_max\": 2850, \"budget_period\": \"month\", \"location\": \"Salford\", \"bedrooms_min\": null, \"move_in_date\": \"2027-08-05\", \"pets\": null, \"viewing_windows\": [], \"questions\": [\"can you please let me know how much is ground rent?\"]}"
+            },
+            {
+              "idx": 14,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "sale",
+                "budget_min": null,
+                "budget_max": 1550000,
+                "budget_period": "total",
+                "location": null,
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Are the neighbours noisy?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"sale\", \"budget_min\": 1550000, \"budget_max\": 1550000, \"budget_period\": \"total\", \"location\": null, \"bedrooms_min\": 3, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"are the neighbours noisy?\"]}"
+            }
+          ]
+        }
+      ],
+      "description": "Base Qwen2.5-3B, retrieved 5-shot (RAG few-shot)",
+      "latency_p50_ms": 462.96058949883445,
+      "latency_p95_ms": 571.6138808997127,
+      "throughput_req_per_s": 24.193120362302924,
+      "mean_gpu_power_w": 551.7433333333333,
+      "power_measured": true,
+      "energy_kwh_per_1k": 0.006334942940053565,
+      "cost_gbp_per_1k": 0.0015837357350133913,
+      "avg_prompt_tokens": 1541.57
+    },
+    "D": {
+      "n": 400,
+      "json_validity": 1.0,
+      "intent_accuracy": 0.97,
+      "intent_macro_f1": 0.9661590845801372,
+      "slot_micro_f1": 0.9784799782075729,
+      "slot_precision": 0.9766177270255574,
+      "slot_recall": 0.980349344978166,
+      "exact_match": 0.8725,
+      "per_field_f1": {
+        "listing_type": 0.9971014492753623,
+        "budget_min": 1.0,
+        "budget_max": 0.9794238683127572,
+        "budget_period": 0.9962546816479401,
+        "location": 0.9855072463768116,
+        "bedrooms_min": 1.0,
+        "move_in_date": 0.8235294117647058,
+        "pets": 1.0,
+        "viewing_windows": 0.8571428571428572,
+        "questions": 0.9826086956521739
+      },
+      "top_errors": [
+        {
+          "type": "move_in_date_wrong",
+          "count": 19,
+          "examples": [
+            {
+              "idx": 8,
+              "gold": {
+                "intent": "general_enquiry",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2492,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": "2026-11-11",
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"general_enquiry\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": 2458, \"budget_period\": \"month\", \"location\": null, \"bedrooms_min\": null, \"move_in_date\": \"2026-11-04\", \"pets\": true, \"viewing_windows\": [], \"questions\": []}"
+            },
+            {
+              "idx": 27,
+              "gold": {
+                "intent": "make_offer",
+                "listing_type": "rent",
+                "budget_min": 3033,
+                "budget_max": 3033,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": 5,
+                "move_in_date": "2027-01-03",
+                "pets": false,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"rent\", \"budget_min\": 3033, \"budget_max\": 3033, \"budget_period\": \"month\", \"location\": null, \"bedrooms_min\": 5, \"move_in_date\": \"2026-12-31\", \"pets\": false, \"viewing_windows\": [], \"questions\": []}"
+            }
+          ]
+        },
+        {
+          "type": "intent_wrong",
+          "count": 12,
+          "examples": [
+            {
+              "idx": 116,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "rent",
+                "budget_min": 1150,
+                "budget_max": 1850,
+                "budget_period": "month",
+                "location": "Walthamstow",
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "Can I see the floor plan?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"book_viewing\", \"listing_type\": \"rent\", \"budget_min\": 1150, \"budget_max\": 1850, \"budget_period\": \"month\", \"location\": \"Walthamstow\", \"bedrooms_min\": null, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"can I see the floor plan?\"]}"
+            },
+            {
+              "idx": 130,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": null,
+                "budget_period": null,
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": true,
+                "viewing_windows": [],
+                "questions": [
+                  "can u do a video viewing?"
+                ]
+              },
+              "pred_raw": "{\"intent\": \"ask_question\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": null, \"budget_period\": null, \"location\": null, \"bedrooms_min\": null, \"move_in_date\": null, \"pets\": true, \"viewing_windows\": [], \"questions\": [\"can u do a video viewing?\"]}"
+            }
+          ]
+        },
+        {
+          "type": "budget_max_wrong",
+          "count": 5,
+          "examples": [
+            {
+              "idx": 8,
+              "gold": {
+                "intent": "general_enquiry",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2492,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": "2026-11-11",
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"general_enquiry\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": 2458, \"budget_period\": \"month\", \"location\": null, \"bedrooms_min\": null, \"move_in_date\": \"2026-11-04\", \"pets\": true, \"viewing_windows\": [], \"questions\": []}"
+            },
+            {
+              "idx": 18,
+              "gold": {
+                "intent": "request_callback",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2275,
+                "budget_period": "month",
+                "location": "Ealing",
+                "bedrooms_min": 3,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"request_callback\", \"listing_type\": \"rent\", \"budget_min\": null, \"budget_max\": 2225, \"budget_period\": \"month\", \"location\": \"Ealing\", \"bedrooms_min\": 3, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": []}"
+            }
+          ]
+        }
+      ],
+      "description": "QLoRA fine-tuned Qwen2.5-3B, zero-shot (ours)",
+      "latency_p50_ms": 549.0996515000006,
+      "latency_p95_ms": 651.624426300441,
+      "throughput_req_per_s": 94.64648635719239,
+      "mean_gpu_power_w": 446.9811111111111,
+      "power_measured": true,
+      "energy_kwh_per_1k": 0.0013118439419346828,
+      "cost_gbp_per_1k": 0.0003279609854836707,
+      "avg_prompt_tokens": 718.9325
+    },
+    "E": {
+      "n": 400,
+      "json_validity": 0.985,
+      "intent_accuracy": 0.8675,
+      "intent_macro_f1": 0.8793244035512949,
+      "slot_micro_f1": 0.9254136154054787,
+      "slot_precision": 0.9196765498652291,
+      "slot_recall": 0.9312227074235808,
+      "exact_match": 0.595,
+      "per_field_f1": {
+        "listing_type": 0.9807976366322009,
+        "budget_min": 0.8962962962962963,
+        "budget_max": 0.9352818371607516,
+        "budget_period": 0.9905123339658444,
+        "location": 0.9895178197064989,
+        "bedrooms_min": 0.9938271604938271,
+        "move_in_date": 0.47926267281105994,
+        "pets": 0.9928057553956835,
+        "viewing_windows": 0.7727272727272728,
+        "questions": 0.8834355828220859
+      },
+      "top_errors": [
+        {
+          "type": "move_in_date_wrong",
+          "count": 54,
+          "examples": [
+            {
+              "idx": 8,
+              "gold": {
+                "intent": "general_enquiry",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2492,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": "2026-11-11",
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\n  \"intent\": \"ask_question\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": null,\n  \"budget_max\": 575,\n  \"budget_period\": \"month\",\n  \"location\": null,\n  \"bedrooms_min\": null,\n  \"move_in_date\": \"2026-11-09\",\n  \"pets\": true,\n  \"viewing_windows\": [],\n  \"questions\": []\n}"
+            },
+            {
+              "idx": 13,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2850,
+                "budget_period": "month",
+                "location": "Salford",
+                "bedrooms_min": null,
+                "move_in_date": "2027-08-05",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "how much is ground rent?"
+                ]
+              },
+              "pred_raw": "{\n  \"intent\": \"ask_question\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": null,\n  \"budget_max\": 2850,\n  \"budget_period\": \"month\",\n  \"location\": \"Salford\",\n  \"bedrooms_min\": null,\n  \"move_in_date\": \"2023-08-05\",\n  \"pets\": null,\n  \"viewing_windows\": [],\n  \"questions\": [\"can you please let me know how much is ground rent?\"]\n}"
+            }
+          ]
+        },
+        {
+          "type": "intent_wrong",
+          "count": 47,
+          "examples": [
+            {
+              "idx": 8,
+              "gold": {
+                "intent": "general_enquiry",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2492,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": "2026-11-11",
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\n  \"intent\": \"ask_question\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": null,\n  \"budget_max\": 575,\n  \"budget_period\": \"month\",\n  \"location\": null,\n  \"bedrooms_min\": null,\n  \"move_in_date\": \"2026-11-09\",\n  \"pets\": true,\n  \"viewing_windows\": [],\n  \"questions\": []\n}"
+            },
+            {
+              "idx": 36,
+              "gold": {
+                "intent": "ask_question",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 3050,
+                "budget_period": "month",
+                "location": "Harrow",
+                "bedrooms_min": 3,
+                "move_in_date": "2027-06-07",
+                "pets": null,
+                "viewing_windows": [],
+                "questions": [
+                  "How much is the deposit?"
+                ]
+              },
+              "pred_raw": "{\n  \"intent\": \"general_enquiry\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": null,\n  \"budget_max\": 3050,\n  \"budget_period\": \"month\",\n  \"location\": \"Harrow\",\n  \"bedrooms_min\": 3,\n  \"move_in_date\": \"2023-06-07\",\n  \"pets\": null,\n  \"viewing_windows\": [],\n  \"questions\": [\"How much is the deposit?\"]\n}"
+            }
+          ]
+        },
+        {
+          "type": "questions_hallucinated",
+          "count": 26,
+          "examples": [
+            {
+              "idx": 7,
+              "gold": {
+                "intent": "cancel_viewing",
+                "listing_type": "rent",
+                "budget_min": null,
+                "budget_max": 2250,
+                "budget_period": "month",
+                "location": null,
+                "bedrooms_min": null,
+                "move_in_date": null,
+                "pets": true,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\n  \"intent\": \"cancel_viewing\",\n  \"listing_type\": \"rent\",\n  \"budget_min\": 2250,\n  \"budget_max\": 2250,\n  \"budget_period\": \"month\",\n  \"location\": null,\n  \"bedrooms_min\": null,\n  \"move_in_date\": null,\n  \"pets\": true,\n  \"viewing_windows\": [],\n  \"questions\": [\"pls confirm it's cancelled ASAP.\"]\n}"
+            },
+            {
+              "idx": 20,
+              "gold": {
+                "intent": "make_offer",
+                "listing_type": "sale",
+                "budget_min": 645000,
+                "budget_max": 645000,
+                "budget_period": "total",
+                "location": null,
+                "bedrooms_min": 4,
+                "move_in_date": null,
+                "pets": null,
+                "viewing_windows": [],
+                "questions": []
+              },
+              "pred_raw": "{\"intent\": \"make_offer\", \"listing_type\": \"sale\", \"budget_min\": 645000, \"budget_max\": 645000, \"budget_period\": \"total\", \"location\": null, \"bedrooms_min\": 4, \"move_in_date\": null, \"pets\": null, \"viewing_windows\": [], \"questions\": [\"please confirm if this is accepted\"]}"
+            }
+          ]
+        }
+      ],
+      "description": "Qwen2.5-32B-Instruct-AWQ, 5-shot + JSON-schema constrained decoding",
+      "latency_p50_ms": 1289.181734498925,
+      "latency_p95_ms": 1699.3640174994648,
+      "throughput_req_per_s": 9.595316214530458,
+      "mean_gpu_power_w": 572.5383516483516,
+      "power_measured": true,
+      "energy_kwh_per_1k": 0.01657458987881969,
+      "cost_gbp_per_1k": 0.004143647469704923,
+      "avg_prompt_tokens": 1500.9325
+    }
+  },
+  "training": {
+    "base_model": "Qwen/Qwen2.5-3B-Instruct",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "train_examples": 3000,
+    "val_examples": 300,
+    "epochs_config": 3,
+    "global_steps": 564,
+    "best_checkpoint": "checkpoint-550",
+    "best_eval_loss": 0.005002451129257679,
+    "wall_clock_train_seconds": 802.4,
+    "peak_vram_gb": 27.46,
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "quant": "4-bit NF4"
+    },
+    "lr": 0.0002,
+    "effective_batch": 16,
+    "max_seq_len": 1024
+  }
+}

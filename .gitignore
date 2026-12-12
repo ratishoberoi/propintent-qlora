@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+outputs/
+data/*.jsonl
+data/smoke/
+data/smoke_gen/
+results/smoke/
+unsloth_compiled_cache/
+wandb/

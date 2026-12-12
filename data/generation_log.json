@@ -1,0 +1,54 @@
+{
+  "writer_model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "train": {
+    "kept": 3449,
+    "rejected_by_checks": {
+      "extra_question": 5859,
+      "listing_not_signalled": 969,
+      "missing_phrase": 1559,
+      "leaks_listing_type": 61,
+      "extra_number": 105,
+      "intent_conflict": 31,
+      "placeholder": 91,
+      "extra_day": 35,
+      "length": 2,
+      "extra_bedrooms": 3,
+      "extra_pet": 1,
+      "listing_conflict": 1
+    },
+    "invalid_gold_labels_dropped": 0
+  },
+  "val": {
+    "kept": 540,
+    "rejected_by_checks": {
+      "extra_question": 938,
+      "missing_phrase": 220,
+      "listing_not_signalled": 158,
+      "leaks_listing_type": 8,
+      "placeholder": 14,
+      "extra_number": 9,
+      "extra_day": 5,
+      "length": 2,
+      "intent_conflict": 3,
+      "extra_pet": 1
+    },
+    "invalid_gold_labels_dropped": 0
+  },
+  "test": {
+    "kept": 720,
+    "rejected_by_checks": {
+      "extra_question": 1345,
+      "missing_phrase": 1038,
+      "listing_not_signalled": 66,
+      "extra_number": 64,
+      "extra_day": 2,
+      "placeholder": 68,
+      "intent_conflict": 3,
+      "leaks_listing_type": 9,
+      "listing_conflict": 1,
+      "length": 1,
+      "extra_location": 1
+    },
+    "invalid_gold_labels_dropped": 0
+  }
+}

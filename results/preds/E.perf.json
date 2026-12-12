@@ -1,0 +1,12 @@
+{
+  "system": "E",
+  "n": 400,
+  "batched_wall_s": 41.68700551986694,
+  "requests_per_s": 9.595316214530458,
+  "mean_gpu_power_w": 572.5383516483516,
+  "power_samples": 182,
+  "prompt_tokens": 600373,
+  "generated_tokens": 37430,
+  "latency_p50_s": 1.289181734498925,
+  "latency_p95_s": 1.6993640174994649
+}

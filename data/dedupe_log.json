@@ -1,0 +1,29 @@
+{
+  "train": {
+    "raw": 3449,
+    "removed": {
+      "exact": 77,
+      "minhash": 0,
+      "embedding": 0
+    },
+    "final": 3000
+  },
+  "val": {
+    "raw": 540,
+    "removed": {
+      "exact": 8,
+      "minhash": 0,
+      "embedding": 213
+    },
+    "final": 300
+  },
+  "test": {
+    "raw": 720,
+    "removed": {
+      "exact": 4,
+      "minhash": 0,
+      "embedding": 144
+    },
+    "final": 400
+  }
+}
