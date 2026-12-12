@@ -20,6 +20,7 @@ This is not a prompt wrapper. It is a small, specialised extraction model, bench
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-QLoRA%20adapter-FFD21E)](https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-QLoRA)
 [![GGUF](https://img.shields.io/badge/%F0%9F%A4%97%20GGUF-Q4__K__M-FFD21E)](https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-GGUF)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-3.7K%20enquiries-FFD21E)](https://huggingface.co/datasets/oberoi12/propintent-enquiries)
+[![Showcase](https://img.shields.io/badge/%F0%9F%A4%97%20Showcase-explore%20results-FFD21E)](https://huggingface.co/spaces/oberoi12/propintent)
 [![Collection](https://img.shields.io/badge/%F0%9F%A4%97%20Collection-PropIntent-FFD21E)](https://huggingface.co/collections/oberoi12/propintent-6b1cf14d6ab9f1ff8a621feb)
 
 ## Headline Results
@@ -246,7 +247,7 @@ Trained on **3000 examples** (300 validation) on an **NVIDIA GeForce RTX 5090**:
 
 ## Use the Pretrained Model
 
-The trained adapter, a 4-bit GGUF and the full dataset are on the Hugging Face Hub, so you can use the model without training it.
+The trained adapter, a 4-bit GGUF and the full dataset are on the Hugging Face Hub, so you can use the model without training it. The [**showcase Space**](https://huggingface.co/spaces/oberoi12/propintent) lets you browse all 400 test enquiries and compare the fine-tuned 3B, the 32B and the base 3B field by field.
 
 | Artifact | Link | Slot F1 (400 test items) | JSON valid |
 |---|---|---:|---:|
@@ -320,11 +321,12 @@ python scripts/make_figures.py          # regenerate showcase figures from resul
 ```
 src/propintent/   schema.py · prompts.py · data_gen.py · llm.py · train.py · infer.py · metrics.py · evaluate.py · serve.py
 scripts/          setup_env.sh · generate_data.py · dedupe_data.py · apply_label_fixes.py · render_readme.py · make_figures.py
-                  merge_adapter.py · build_gguf.sh · eval_gguf.py · hf_publish.py · build_space.py
+                  merge_adapter.py · build_gguf.sh · eval_gguf.py · hf_publish.py · build_static_space.py · build_space.py
 data/             sample/ (20 rows per split) · generation and dedupe logs · manual_review.md
 results/          results.json · results.md · gguf_eval.json · predictions per system · training log and metadata
 showcase/         README figures
-space/            Gradio demo app (llama.cpp on CPU)
+static_space/     showcase Space: results and test-set explorer (static HTML)
+space/            interactive Gradio demo (llama.cpp on CPU)
 notebooks/        train_colab.ipynb
 tests/            schema, metric and data-generation tests
 ```

@@ -87,7 +87,7 @@ datasets:
 
 > **Built with Qwen** · **Built with Llama**. Non-commercial (research / evaluation) use only, per the Qwen Research License of the base model.
 
-📦 Code & full benchmark: [{GITHUB}]({GITHUB}) · 🗂️ Dataset: [{user}/{DATASET_NAME}](https://huggingface.co/datasets/{user}/{DATASET_NAME}) · 🖥️ GGUF: [{user}/{GGUF_NAME}](https://huggingface.co/{user}/{GGUF_NAME})
+📦 Code & full benchmark: [{GITHUB}]({GITHUB}) · 🗂️ Dataset: [{user}/{DATASET_NAME}](https://huggingface.co/datasets/{user}/{DATASET_NAME}) · 🖥️ GGUF: [{user}/{GGUF_NAME}](https://huggingface.co/{user}/{GGUF_NAME}) · 🔎 Showcase: [{user}/{SPACE_NAME}](https://huggingface.co/spaces/{user}/{SPACE_NAME})
 
 ## What it does
 
@@ -301,7 +301,7 @@ tags:
 
 > **Built with Qwen** · **Built with Llama**. Non-commercial (research / evaluation) use only, per the Qwen Research License.
 
-📦 Code: [{GITHUB}]({GITHUB})
+📦 Code: [{GITHUB}]({GITHUB}) · 🔎 Showcase: [{user}/{SPACE_NAME}](https://huggingface.co/spaces/{user}/{SPACE_NAME})
 
 | File | Quant | Size |
 |---|---|---:|
@@ -425,7 +425,15 @@ def main():
                               commit_message="Add Q4_K_M GGUF, model card, licences")
             print("uploaded", f"https://huggingface.co/{repo}")
 
-    if "space" in args.what:
+    if "static" in args.what:  # free static showcase Space (no inference; saved benchmark predictions)
+        repo = f"{args.user}/{SPACE_NAME}"
+        if not args.dry_run:
+            api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True, private=False)
+            api.upload_folder(repo_id=repo, folder_path=str(ROOT / "static_space"), repo_type="space",
+                              commit_message="PropIntent showcase: benchmark results and test-set explorer")
+            print("uploaded", f"https://huggingface.co/spaces/{repo}")
+
+    if "space" in args.what.split(","):  # Gradio demo (needs Hugging Face PRO for CPU hosting)
         repo = f"{args.user}/{SPACE_NAME}"
         sp = ROOT / "space"
         shutil.copy(QWEN_LICENSE, sp / "LICENSE-QWEN")

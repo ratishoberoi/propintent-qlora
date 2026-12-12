@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PropIntent: fine-tuned 3B vs 32B on property enquiry extraction</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1c232d; --line: #2d3540; --text: #e6edf3; --muted: #8b949e;
+    --ours: #4c8dff; --good: #2ea043; --goodbg: rgba(46,160,67,.14); --bad: #f85149; --badbg: rgba(248,81,73,.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--ours); text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -.3px; }
+  h2 { font-size: 20px; margin: 44px 0 14px; }
+  .tag { color: var(--muted); font-size: 16px; max-width: 860px; margin: 0 0 14px; }
+  .links a { display: inline-block; margin: 0 8px 8px 0; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; color: var(--text); background: var(--panel); }
+  .links a:hover { border-color: var(--ours); text-decoration: none; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card.ours { border-color: var(--ours); box-shadow: 0 0 0 1px var(--ours) inset; }
+  .card h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
+  .card.ours h3 { color: var(--ours); }
+  .kv { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; font-size: 14px; }
+  .kv b { font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .explorer { display: grid; grid-template-columns: 360px 1fr; gap: 14px; min-height: 620px; }
+  .side, .detail { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .side { display: flex; flex-direction: column; overflow: hidden; }
+  .filters { padding: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+  select, input { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 14px; }
+  .count { color: var(--muted); font-size: 12px; }
+  .list { overflow-y: auto; flex: 1; max-height: 640px; }
+  .item { padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+  .item:hover { background: var(--panel2); } .item.sel { background: #1f2a3a; box-shadow: 3px 0 0 var(--ours) inset; }
+  .item .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .m { margin-top: 5px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.ok { color: var(--good); border-color: rgba(46,160,67,.5); } .pill.no { color: var(--bad); border-color: rgba(248,81,73,.5); }
+  .detail { padding: 18px 20px; overflow-x: auto; }
+  .msg { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 15px; white-space: pre-wrap; }
+  .meta { color: var(--muted); font-size: 13px; margin: 8px 0 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  th.ours { color: var(--ours); }
+  td.f { color: var(--muted); white-space: nowrap; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  td.ok { background: var(--goodbg); } td.no { background: var(--badbg); }
+  td.gold { color: var(--text); }
+  .sum td { font-weight: 600; }
+  pre.raw { white-space: pre-wrap; word-break: break-word; font-size: 12px; color: var(--bad); margin: 0; }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .charts figure { margin: 0; background: #fff; border-radius: 10px; padding: 10px; }
+  .charts figure.wide { grid-column: 1 / -1; }
+  .charts img { width: 100%; display: block; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 900px) { .cards, .charts { grid-template-columns: 1fr; } .explorer { grid-template-columns: 1fr; } .list { max-height: 300px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PropIntent</h1>
+  <p class="tag">A QLoRA-fine-tuned <b>Qwen2.5-3B</b> that turns messy UK property enquiries into strict, validated JSON, compared head to head with a prompted <b>32B</b> model and its own base model on 400 held-out enquiries.</p>
+  <div class="links">
+    <a href="https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-QLoRA" target="_blank">🤗 Model</a>
+    <a href="https://huggingface.co/oberoi12/Llama-PropIntent-Qwen2.5-3B-GGUF" target="_blank">🖥️ GGUF</a>
+    <a href="https://huggingface.co/datasets/oberoi12/propintent-enquiries" target="_blank">🗂️ Dataset</a>
+    <a href="https://github.com/ratishoberoi/propintent-qlora" target="_blank">📦 Code &amp; benchmark</a>
+  </div>
+
+  <h2>Results on 400 held-out enquiries</h2>
+  <div class="cards" id="cards"></div>
+  <p class="note" id="headline"></p>
+
+  <h2>Explore every test enquiry</h2>
+  <p class="note" style="margin-top:-6px">Pick an enquiry to see the correct answer next to each model's output, field by field. Green matches the gold label, red does not. These are the exact predictions saved and scored in the benchmark run.</p>
+  <div class="explorer">
+    <div class="side">
+      <div class="filters">
+        <select id="fShow">
+          <option value="all">All 400 enquiries</option>
+          <option value="oursWin">Ours exactly right, 32B not</option>
+          <option value="eWin">32B exactly right, ours not</option>
+          <option value="oursWrong">Ours not exactly right</option>
+          <option value="baseInvalid">Base 3B produced invalid JSON</option>
+        </select>
+        <select id="fIntent"><option value="">Any intent</option></select>
+        <input id="fSearch" placeholder="Search the message text…">
+        <div class="count" id="count"></div>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <h2>Charts</h2>
+  <div class="charts">
+    <figure class="wide"><img src="img/hero_accuracy_vs_latency.png" alt="Slot F1 vs median latency for all systems"></figure>
+    <figure><img src="img/per_field_f1.png" alt="Per-field F1 by system"></figure>
+    <figure><img src="img/intent_confusion_A_vs_D.png" alt="Intent confusion matrices, base vs fine-tuned"></figure>
+  </div>
+
+  <footer>
+    Outputs on this page are the saved predictions from the benchmark run; nothing is generated in your browser. Test data is synthetic.
+    <br>Built with Qwen (Qwen Research License, non-commercial) · Built with Llama · <b>Ratish Oberoi</b>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script>
+const D = window.PROPINTENT, S = D.systems, ORDER = ["D", "E", "A"];
+const pct = x => (x * 100).toFixed(1) + "%";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// metric cards
+document.getElementById("cards").innerHTML = ORDER.map(s => {
+  const m = D.metrics[s].display;
+  return `<div class="card ${s === "D" ? "ours" : ""}"><h3>${esc(S[s])}</h3><div class="kv">
+    <span>Slot micro-F1</span><b>${m.slot_micro_f1}</b>
+    <span>Valid JSON</span><b>${m.json_validity}</b>
+    <span>Intent accuracy</span><b>${m.intent_accuracy}</b>
+    <span>Exact match (whole object)</span><b>${m.exact_match}</b>
+    <span>Median latency</span><b>${m.latency_p50_ms}</b></div></div>`;
+}).join("");
+const md = D.metrics.D, me = D.metrics.E, t = D.training;
+document.getElementById("headline").textContent =
+  `The fine-tuned 3B is ${(me.latency_p50_ms / md.latency_p50_ms).toFixed(1)}x faster than the 32B model and ` +
+  `+${((md.slot_micro_f1 - me.slot_micro_f1) * 100).toFixed(1)} slot-F1 points more accurate. ` +
+  `Trained in ${(t.wall_clock_train_seconds / 60).toFixed(1)} minutes on ${t.train_examples} synthetic examples on one ${t.gpu}.`;
+
+// filters
+const intents = [...new Set(D.items.map(r => r.gold.intent))].sort();
+document.getElementById("fIntent").innerHTML += intents.map(i => `<option>${i}</option>`).join("");
+const fmt = (f, v) => {
+  if (v === null || v === undefined || (Array.isArray(v) && !v.length) || (f === "listing_type" && v === "unknown")) return "—";
+  if (f === "viewing_windows") return v.map(w => `${w.day || "any day"} ${w.time_of_day || "any"}`).join("<br>");
+  if (f === "questions") return v.map(esc).join("<br>");
+  if (typeof v === "number" && v >= 1000) return v.toLocaleString("en-GB");
+  return esc(v);
+};
+let sel = null;
+function filtered() {
+  const show = fShow.value, intent = fIntent.value, q = fSearch.value.trim().toLowerCase();
+  return D.items.filter(r => {
+    const d = r.sys.D, e = r.sys.E, a = r.sys.A;
+    if (intent && r.gold.intent !== intent) return false;
+    if (q && !r.text.toLowerCase().includes(q)) return false;
+    if (show === "oursWin") return d.exact && !e.exact;
+    if (show === "eWin") return e.exact && !d.exact;
+    if (show === "oursWrong") return !d.exact;
+    if (show === "baseInvalid") return !a.valid;
+    return true;
+  });
+}
+function renderList() {
+  const rows = filtered();
+  count.textContent = `${rows.length} enquir${rows.length === 1 ? "y" : "ies"}`;
+  list.innerHTML = rows.map(r => `<div class="item ${r === sel ? "sel" : ""}" data-id="${r.id}">
+      <div class="t">${esc(r.text)}</div>
+      <div class="m"><span class="pill">${r.gold.intent}</span>${ORDER.map(s =>
+        `<span class="pill ${r.sys[s].exact ? "ok" : "no"}">${s === "D" ? "ours" : s === "E" ? "32B" : "base"} ${r.sys[s].exact ? "✓" : "✗"}</span>`).join("")}</div>
+    </div>`).join("");
+  if (rows.length && !rows.includes(sel)) select(rows[0]);
+  else if (!rows.length) detail.innerHTML = `<p class="note">No enquiries match these filters.</p>`;
+}
+function select(r) {
+  sel = r;
+  document.querySelectorAll(".item").forEach(el => el.classList.toggle("sel", el.dataset.id === r.id));
+  const head = `<tr><th>Field</th><th>Gold label</th>${ORDER.map(s => `<th class="${s === "D" ? "ours" : ""}">${esc(S[s])}</th>`).join("")}</tr>`;
+  const body = D.fields.map(f => `<tr><td class="f">${f}</td><td class="gold">${fmt(f, r.gold[f])}</td>${ORDER.map(s => {
+      const x = r.sys[s];
+      if (!x.valid) return f === "intent" ? `<td class="no" rowspan="${D.fields.length}"><b>Invalid output (${esc(x.err)})</b><pre class="raw">${esc(x.raw)}</pre></td>` : "";
+      return `<td class="${x.ok[f] ? "ok" : "no"}">${fmt(f, x.pred[f])}</td>`;
+    }).join("")}</tr>`).join("");
+  const sum = `<tr class="sum"><td class="f">result</td><td></td>${ORDER.map(s => {
+      const x = r.sys[s];
+      return `<td class="${x.exact ? "ok" : "no"}">${x.exact ? "Exact match" : "Not exact"} · slot F1 ${x.f1.toFixed(2)}</td>`;
+    }).join("")}</tr>`;
+  detail.innerHTML = `<div class="msg">${esc(r.text)}</div>
+    <div class="meta">${r.id} · Today: ${r.today} (${r.weekday}), used to resolve relative dates</div>
+    <table>${head}${body}${sum}</table>`;
+}
+list.addEventListener("click", e => { const el = e.target.closest(".item"); if (el) select(D.items.find(r => r.id === el.dataset.id)); });
+[fShow, fIntent].forEach(el => el.addEventListener("change", renderList));
+fSearch.addEventListener("input", renderList);
+fShow.value = "oursWin";
+renderList();
+</script>
+</body>
+</html>
